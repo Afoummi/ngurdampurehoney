@@ -8,9 +8,11 @@
 
 ## XAMPP conversion
 
-- [x] Confirmed transfer scope: public site content and product catalog only; no live customer accounts, orders, newsletter signups, or audit records are copied.
-- [ ] Prepare and approve the full PHP/MySQL XAMPP conversion plan.
-- [ ] Build and package the standalone XAMPP website without changing the existing Lovable app or live data.
-- [ ] Verify routes, checkout/tracking, staff permissions, responsive layouts, and ZIP contents; report any unavailable runtime checks.
-- [x] Confirmed Moderators may view/change payment status only; revenue, reports, and role/settings controls stay Admin-only.
-- [ ] Implement the Moderator payment-status control only, with server-side authorization; keep revenue, reports, and role/settings Admin-only.
+- [x] Confirmed public-content/catalog-only transfer; no live private or operational records are copied.
+- [x] Approved the conversion plan and confirmed Moderator payment-status access only.
+- [x] Mapped existing public routes, storefront flows, staff modules, visual assets, and roles.
+- [ ] Build the standalone PHP/MySQL foundation, schema, and public-only seed data.
+- [ ] Implement storefront, customer accounts, checkout, WhatsApp handoff, order tracking, and customer history.
+- [ ] Implement complete Admin and restricted Moderator dashboards with server-side authorization.
+- [ ] Test available PHP/MySQL runtime, JavaScript, route coverage, permissions, responsive screens, and local media.
+- [ ] Generate and inspect the complete XAMPP ZIP; report any checks unavailable in this sandbox.
