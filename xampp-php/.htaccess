@@ -1,0 +1,13 @@
+Options -Indexes
+RewriteEngine On
+
+# Keep application code, configuration, SQL, and runtime state out of direct web access.
+RewriteRule ^(?:app|config|database|storage|views|scripts|tests)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:\.git|\.env)(?:/|$) - [F,L,NC]
+
+# Let Apache serve bundled images, stylesheets, scripts, and uploads directly.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^ index.php [QSA,L]
