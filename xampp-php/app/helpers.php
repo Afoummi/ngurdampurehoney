@@ -24,6 +24,34 @@ function asset(string $path): string
     return url($path);
 }
 
+function image_asset(?string $path, string $fallback = 'assets/images/photos/jars-lineup.jpg'): string
+{
+    $candidate = ltrim((string) $path, '/');
+    if ($candidate === '' || str_contains($candidate, '..') || !preg_match('/^assets\/images\/[A-Za-z0-9_\/.\-]+\.(?:jpg|jpeg|png|webp)$/i', $candidate)) {
+        $candidate = $fallback;
+    }
+    $root = dirname(__DIR__);
+    $resolved = realpath($root . '/' . $candidate);
+    $assetsRoot = realpath($root . '/assets/images');
+    if ($resolved === false || $assetsRoot === false || !str_starts_with($resolved, $assetsRoot . DIRECTORY_SEPARATOR)) {
+        $candidate = $fallback;
+    }
+    return asset($candidate);
+}
+
+function safe_external_url(?string $value): string
+{
+    $url = trim((string) $value);
+    return filter_var($url, FILTER_VALIDATE_URL) && in_array(strtolower((string) parse_url($url, PHP_URL_SCHEME)), ['https', 'http'], true)
+        ? $url
+        : '#';
+}
+
+function tel_href(string $phone): string
+{
+    return 'tel:' . normalize_phone($phone);
+}
+
 function redirect(string $path, int $status = 302): never
 {
     header('Location: ' . url($path), true, $status);
